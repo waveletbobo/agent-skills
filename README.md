@@ -159,14 +159,36 @@ small runnable programs, also MIT:
   Node checker for whether OAI-SearchBot, PerplexityBot and Claude-SearchBot
   are allowed on a store's homepage and its product and collection paths.
   A fetch failure is reported as unverified, never as blocked.
+- [SEO + AEO audit pack](tools/seo-aeo-audit-pack/) — zero-dependency
+  Python audit (Chinese reports) that runs 38 checks on one page: basic SEO,
+  content structure, performance, structured data, AEO quotability and
+  agent-shopping signals. Local-file mode makes no network calls; URL mode
+  requests only the page you give it plus that site's robots.txt and
+  llms.txt. Checks it cannot measure — including a robots.txt that returns
+  403, 429, 5xx or times out — are reported as untested and left out of the
+  score, never counted as passes or failures; only 404/410 counts as a
+  confirmed missing file. Ships with two example pages, their real run
+  reports (MD, HTML and JSON), a robots.txt regression test and its own MIT
+  LICENSE copy. It is a runnable tool, not one of the ten text-only skills
+  above and not a verified `npx skills add --skill` install. It reads public
+  page signals only: no rankings, no AI-mention measurement, no checkout test.
 
 ## Dated check (2026-12-11)
 
 Index check run against this README on 2026-12-11: 10 skill links and 10
 single-skill `--skill` install commands, matching the 10 directories under
-`skills/`. The runnable tool in this repo was re-tested the same day:
+`skills/`. The runnable tools in this repo were re-tested the same day:
 `node test.cjs` in `tools/ai-crawler-checker/` printed `26/26 PASS`
-(Node v24.22.1, offline tests). The hosted version of that free checker is
+(Node v24.22.1, offline tests), and the SEO + AEO audit pack re-ran both
+bundled example pages byte-identical to the shipped reports (problem page
+25/100 with 31 of 38 checks measured, complete page 31 of 31 measured
+checks passing, 7 untested in local-file mode; Python 3.12.3), and its
+robots.txt regression test printed `28/28 PASS` against a local HTTP server
+(wildcard `Disallow: /` blocks every AI crawler without its own group, a
+named group overrides the wildcard, `Disallow: /` with only `Allow: /$` or
+`Allow: /blog/` still counts as site-wide blocking with the exceptions
+listed in the report, redirects and empty files are read as they are,
+403/timeout/5xx are untested, 404 is a confirmed missing file). The hosted version of that free checker is
 at https://gate.wuqiongzhiwai.com/ai-crawler-checker?src=github-agent-skills
 (no signup).
 

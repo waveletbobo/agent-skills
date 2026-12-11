@@ -1,0 +1,316 @@
+{
+  "target": "examples/input/good-page.html",
+  "score": 100,
+  "score_basis": "已测项加权，未测不计分不算通过",
+  "total": 38,
+  "checked": 31,
+  "passed": 31,
+  "failed": 0,
+  "untested": 7,
+  "checks": [
+    {
+      "group": "基础 SEO",
+      "name": "标题存在",
+      "status": "pass",
+      "severity": "严重",
+      "note": "标题：保温杯 500ml 不锈钢随行杯 - 示例店",
+      "fix": "在 <head> 加 <title>，写清页面主题+品牌词。"
+    },
+    {
+      "group": "基础 SEO",
+      "name": "标题长度 10–60 字符",
+      "status": "pass",
+      "severity": "警告",
+      "note": "当前 22 字符",
+      "fix": "标题控制在 10–60 字符，核心词放前半段。"
+    },
+    {
+      "group": "基础 SEO",
+      "name": "Meta 描述存在",
+      "status": "pass",
+      "severity": "严重",
+      "note": "500ml 不锈钢保温杯，实测保温 12 小时，杯身重 280 克，售价 129 元，30 天内可退货，游客可直接结账不",
+      "fix": "加 <meta name=\"description\">，一句话说清页面能解决什么问题。"
+    },
+    {
+      "group": "基础 SEO",
+      "name": "Meta 描述长度 50–160 字符",
+      "status": "pass",
+      "severity": "警告",
+      "note": "当前 66 字符",
+      "fix": "描述扩到 50–160 字符，含一个具体数字或结果承诺。"
+    },
+    {
+      "group": "基础 SEO",
+      "name": "Canonical 链接",
+      "status": "pass",
+      "severity": "警告",
+      "note": "https://example-shop.test/products/cup",
+      "fix": "加 <link rel=\"canonical\" href=\"本页绝对URL\">，避免参数页重复收录。"
+    },
+    {
+      "group": "基础 SEO",
+      "name": "lang 语言声明",
+      "status": "pass",
+      "severity": "警告",
+      "note": "zh-CN",
+      "fix": "<html> 标签加 lang 属性（如 zh-CN / en）。"
+    },
+    {
+      "group": "基础 SEO",
+      "name": "Meta robots 未误屏蔽",
+      "status": "pass",
+      "severity": "警告",
+      "note": "（未设置，默认可索引）",
+      "fix": "确认 meta robots 没有 noindex；要收录的页面删掉 noindex。"
+    },
+    {
+      "group": "基础 SEO",
+      "name": "viewport 移动端声明",
+      "status": "pass",
+      "severity": "警告",
+      "note": "width=device-width, initial-scale=1",
+      "fix": "加 <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">。"
+    },
+    {
+      "group": "内容结构",
+      "name": "H1 恰好 1 个",
+      "status": "pass",
+      "severity": "严重",
+      "note": "当前 1 个",
+      "fix": "全页只留 1 个 H1 写核心主题，其余标题降为 H2/H3。"
+    },
+    {
+      "group": "内容结构",
+      "name": "H2 数量 ≥2",
+      "status": "pass",
+      "severity": "警告",
+      "note": "当前 2 个",
+      "fix": "按小节拆 H2，让搜索与 AI 都能按段定位内容。"
+    },
+    {
+      "group": "内容结构",
+      "name": "标题层级无跳级",
+      "status": "pass",
+      "severity": "警告",
+      "note": "层级连续",
+      "fix": "标题按 H1→H2→H3 顺序，不跳级。"
+    },
+    {
+      "group": "内容结构",
+      "name": "正文词数 ≥300",
+      "status": "pass",
+      "severity": "警告",
+      "note": "当前约 465 词/字",
+      "fix": "正文至少 300 词/字：补用途、步骤、常见问题三段。"
+    },
+    {
+      "group": "内容结构",
+      "name": "图片 alt 覆盖率 ≥80%",
+      "status": "pass",
+      "severity": "警告",
+      "note": "2 张图，0 张缺 alt",
+      "fix": "给每张图补 alt 描述（写清图里是什么，不要堆关键词）。"
+    },
+    {
+      "group": "内容结构",
+      "name": "内链数量 ≥3",
+      "status": "pass",
+      "severity": "警告",
+      "note": "当前 4 条",
+      "fix": "正文里加至少 3 条站内相关页链接，锚文本写清去向。"
+    },
+    {
+      "group": "内容结构",
+      "name": "含列表或表格（结构化表达）",
+      "status": "pass",
+      "severity": "建议",
+      "note": "列表 1 个、表格 0 个",
+      "fix": "把关键信息做成列表或表格，AI 摘录和用户扫读都受益。"
+    },
+    {
+      "group": "性能",
+      "name": "响应时间 < 1500ms",
+      "status": "untested",
+      "severity": "警告",
+      "note": "本地模式不判",
+      "fix": "开 CDN 缓存、压缩图片、减少首屏请求；目标首字节 <800ms。"
+    },
+    {
+      "group": "性能",
+      "name": "页面体积 < 500KB",
+      "status": "pass",
+      "severity": "建议",
+      "note": "当前 2 KB（HTML 本体）",
+      "fix": "HTML 本体压到 500KB 内：删内联大段脚本、图片走外链压缩。"
+    },
+    {
+      "group": "性能",
+      "name": "图片数量 ≤30",
+      "status": "pass",
+      "severity": "建议",
+      "note": "当前 2 张",
+      "fix": "单页图片控制在 30 张内，首屏外的图加 loading=\"lazy\"。"
+    },
+    {
+      "group": "性能",
+      "name": "脚本数量 ≤20",
+      "status": "pass",
+      "severity": "建议",
+      "note": "当前 1 个 script 标签",
+      "fix": "合并/延迟加载非首屏脚本，删掉不用的第三方标签。"
+    },
+    {
+      "group": "结构化数据",
+      "name": "JSON-LD 存在",
+      "status": "pass",
+      "severity": "严重",
+      "note": "类型：Product, AggregateRating, Offer",
+      "fix": "加一段 JSON-LD（Product/Article/FAQPage 按页面类型选），把关键字段写全。"
+    },
+    {
+      "group": "结构化数据",
+      "name": "含富结果类型（FAQ/HowTo/Product/Article）",
+      "status": "pass",
+      "severity": "警告",
+      "note": "当前：['Product', 'AggregateRating', 'Offer']",
+      "fix": "商品页用 Product、教程页用 HowTo、问答页用 FAQPage。"
+    },
+    {
+      "group": "结构化数据",
+      "name": "Open Graph 标题+描述齐全",
+      "status": "pass",
+      "severity": "警告",
+      "note": "og:title=有，og:description=有",
+      "fix": "补 og:title 与 og:description，分享到社交/聊天时才有像样卡片。"
+    },
+    {
+      "group": "结构化数据",
+      "name": "OG 图片存在",
+      "status": "pass",
+      "severity": "建议",
+      "note": "https://example-shop.test/img/cup.jpg",
+      "fix": "补 og:image（1200×630），用产品实拍图不要用 logo。"
+    },
+    {
+      "group": "AEO 可引用性",
+      "name": "robots.txt 可访问",
+      "status": "untested",
+      "severity": "警告",
+      "note": "本地模式未测（不计分、不算通过）",
+      "fix": "对线上 URL 运行自动补查 robots.txt / llms.txt。"
+    },
+    {
+      "group": "AEO 可引用性",
+      "name": "AI 爬虫未被全站屏蔽",
+      "status": "untested",
+      "severity": "严重",
+      "note": "本地模式未测（不计分、不算通过）",
+      "fix": "对线上 URL 运行自动补查 robots.txt / llms.txt。"
+    },
+    {
+      "group": "AEO 可引用性",
+      "name": "robots.txt 显式声明 AI 爬虫策略",
+      "status": "untested",
+      "severity": "警告",
+      "note": "本地模式未测（不计分、不算通过）",
+      "fix": "对线上 URL 运行自动补查 robots.txt / llms.txt。"
+    },
+    {
+      "group": "AEO 可引用性",
+      "name": "llms.txt 存在（AI 摘要入口）",
+      "status": "untested",
+      "severity": "警告",
+      "note": "本地模式未测（不计分、不算通过）",
+      "fix": "对线上 URL 运行自动补查 robots.txt / llms.txt。"
+    },
+    {
+      "group": "AEO 可引用性",
+      "name": "含问答式表述（利于 AI 摘录）",
+      "status": "pass",
+      "severity": "建议",
+      "note": "问句 5 处",
+      "fix": "加「常见问题」小节，问题句+一句直答，AI 最爱摘这种。"
+    },
+    {
+      "group": "AEO 可引用性",
+      "name": "含可引用具体数字",
+      "status": "pass",
+      "severity": "建议",
+      "note": "数字 35 处",
+      "fix": "把模糊表述换成具体数字（价格/时长/数量），数字才会被引用。"
+    },
+    {
+      "group": "AEO 可引用性",
+      "name": "首段直接给出结论/定义",
+      "status": "pass",
+      "severity": "警告",
+      "note": "首段 78 字符",
+      "fix": "首段先给结论再展开，别让 AI 和用户猜这页讲什么。"
+    },
+    {
+      "group": "AEO 可引用性",
+      "name": "含发布/更新时间标记",
+      "status": "pass",
+      "severity": "建议",
+      "note": "time 标签 1 个",
+      "fix": "页面标明发布/更新日期，读者和抓取工具都能判断内容新旧。"
+    },
+    {
+      "group": "智能体购物",
+      "name": "游客结账：有结账入口且无强制登录字样",
+      "status": "pass",
+      "severity": "严重",
+      "note": "结账入口=有，强制登录字样=无",
+      "fix": "开放游客结账并把结账入口做成普通链接，强制注册会把买家和代购工具一起挡在付款前。"
+    },
+    {
+      "group": "智能体购物",
+      "name": "退货政策可见",
+      "status": "pass",
+      "severity": "严重",
+      "note": "已检出退货/退款表述",
+      "fix": "把退货期限和条件写在商品页显眼处，买家比价时先看得到退货条件才敢下单。"
+    },
+    {
+      "group": "智能体购物",
+      "name": "评价可见",
+      "status": "pass",
+      "severity": "警告",
+      "note": "结构化评分=有，评价字样=有",
+      "fix": "展示真实评价并写进 aggregateRating，页面和结构化数据两边都读得到评分。"
+    },
+    {
+      "group": "智能体购物",
+      "name": "结构化数据含价格（Product offers）",
+      "status": "pass",
+      "severity": "警告",
+      "note": "已检出 offers.price",
+      "fix": "Product JSON-LD 里写 offers.price+priceCurrency，让智能体能核价。"
+    },
+    {
+      "group": "智能体购物",
+      "name": "页面有可核价格文本",
+      "status": "pass",
+      "severity": "警告",
+      "note": "已检出价格文本",
+      "fix": "价格直接写在页面正文里，不要只放在图片或脚本渲染后才出现的位置。"
+    },
+    {
+      "group": "智能体购物",
+      "name": "HTTPS（智能体信任）",
+      "status": "untested",
+      "severity": "警告",
+      "note": "本地模式不判",
+      "fix": "全站 HTTPS，非 HTTPS 页面浏览器会标不安全，结账环节尤其不能留。"
+    },
+    {
+      "group": "智能体购物",
+      "name": "HTTP 状态 200",
+      "status": "untested",
+      "severity": "警告",
+      "note": "状态：None",
+      "fix": "保证页面返回 200，跳转链别超过 1 跳。"
+    }
+  ]
+}
