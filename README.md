@@ -1,9 +1,27 @@
-# Agent Skills — quality gates
+# Agent Skills — SKILL.md quality gates for AI agents
+
+Installable agent skills and QA checklists for people who ship with an AI
+coding or writing agent: release gates, approval gates, video QA, progress
+reports and product red-teams. Portable `SKILL.md` method text, installed
+with `npx skills add` — no scripts, no network calls and no credentials in
+the skills themselves.
 
 Ten installable quality-gate skills for AI agents: checks that run before
 you ship, publish, send, or report — so defects are caught by a gate, not
 by your buyer or your audience. Each skill is a self-contained `SKILL.md`
 with a trigger description; install all ten or pick one.
+
+## Find the gate by the problem
+
+| You are trying to stop | Skill to install |
+|---|---|
+| An agent shipping a broken price, checkout or listing | `release-listing-truth-gate` |
+| A time-limited approval card expiring unseen | `approval-gated-actions` |
+| Status reports full of activity and no readback | `progress-report-preflight` |
+| A product plan with no benchmark, funnel maths or kill line | `multi-round-product-argumentation` |
+| Subtitle, voice and script drifting apart in a narrated video | `narrated-video-subtitle-voice-qa` |
+| Rendering a video before the benchmark and storyboard pass | `video-preproduction-gate` |
+| Saved articles and links that never become a landed change | `shared-item-absorption` |
 
 ## Install
 
@@ -141,6 +159,16 @@ small runnable programs, also MIT:
   Node checker for whether OAI-SearchBot, PerplexityBot and Claude-SearchBot
   are allowed on a store's homepage and its product and collection paths.
   A fetch failure is reported as unverified, never as blocked.
+
+## Dated check (2026-12-11)
+
+Index check run against this README on 2026-12-11: 10 skill links and 10
+single-skill `--skill` install commands, matching the 10 directories under
+`skills/`. The runnable tool in this repo was re-tested the same day:
+`node test.cjs` in `tools/ai-crawler-checker/` printed `26/26 PASS`
+(Node v24.22.1, offline tests). The hosted version of that free checker is
+at https://gate.wuqiongzhiwai.com/ai-crawler-checker?src=github-agent-skills
+(no signup).
 
 ## License
 

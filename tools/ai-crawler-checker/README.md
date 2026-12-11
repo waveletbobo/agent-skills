@@ -1,4 +1,11 @@
-# AI crawler blocked checker
+# Free AI crawler checker — robots.txt checker for ChatGPT, Perplexity and Claude search
+
+Is ChatGPT blocked from your store? This free, zero-dependency Node tool
+reads your live `robots.txt` (including a Shopify `robots.txt.liquid`
+result) and tests OAI-SearchBot, PerplexityBot and Claude-SearchBot on your
+homepage plus product and collection paths. Use it in the browser, no
+signup: https://gate.wuqiongzhiwai.com/ai-crawler-checker?src=github-agent-skills
+— or run the same code yourself below.
 
 Free, MIT. Checks whether the three crawlers that build AI search indexes —
 OAI-SearchBot (ChatGPT), PerplexityBot, Claude-SearchBot — are allowed on a
@@ -48,6 +55,16 @@ robots.txt rules only. A CDN or firewall can still refuse a crawler this file
 allows; confirm in your CDN logs. Rules are matched per RFC 9309
 (longest match, allow wins ties, a crawler's own group replaces `*`).
 
-The hosted page is not live yet; this directory is the code prepared for it.
+## Dated test run (2026-12-11)
+
+`node test.cjs` on Node v24.22.1, offline, printed `26/26 PASS`. Cases in
+that run include: a crawler's own group beating a `*` block, homepage open
+while store paths are blocked, longer Allow winning, 403 returning
+`unverified` (never blocked), 404 treated as nothing blocked, the 21st
+check in an hour rate-limited, spoofed `X-Forwarded-For` not escaping the
+limit, and private, CGNAT and `.internal` hosts rejected. These are
+offline rule and safety tests, not a live scan of any named store.
+
+Hosted page: https://gate.wuqiongzhiwai.com/ai-crawler-checker?src=github-agent-skills
 
 MIT license. No price, no checkout, no signup.
