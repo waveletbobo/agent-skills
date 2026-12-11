@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free AI Crawler Checker for Shopify Stores</title>
+<meta name="description" content="Is ChatGPT blocked from your Shopify store? Free AI crawler checker: OAI-SearchBot, PerplexityBot and Claude-SearchBot tested on your real product and collection paths, with the exact robots.txt rule that decided it.">
+<link rel="canonical" href="https://gate.wuqiongzhiwai.com/ai-crawler-checker">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free AI Crawler Checker for Shopify Stores","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://gate.wuqiongzhiwai.com/ai-crawler-checker"}</script>
+<style>
+:root{--ink:#14201c;--mut:#5a6a63;--line:#dfe7e2;--acc:#0c7a55;--bad:#b3261e;--warn:#8a5a00;--bg:#f7faf8}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:820px;margin:0 auto;padding:48px 20px 72px}
+h1{font-size:38px;line-height:1.15;margin:0 0 12px;letter-spacing:-.5px}
+h2{font-size:22px;margin:40px 0 10px}p{color:var(--mut)} .lead{font-size:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin:24px 0}
+form{display:flex;gap:10px;flex-wrap:wrap}input{flex:1;min-width:240px;padding:13px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+button{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:13px 22px;font-size:16px;font-weight:600;cursor:pointer}
+button[disabled]{opacity:.55}table{width:100%;border-collapse:collapse;margin:10px 0}
+td,th{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}
+.ok{color:var(--acc);font-weight:700}.bad{color:var(--bad);font-weight:700}.warn{color:var(--warn);font-weight:700}
+pre{background:#10201a;color:#d7f0e3;padding:14px;border-radius:10px;overflow:auto;font-size:13px}
+.small{font-size:13px}.verdict{font-size:19px;font-weight:700;color:var(--ink)}
+nav a{color:var(--acc);margin-right:14px}details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{font-weight:600;cursor:pointer}
+</style></head><body><main>
+<p class="small">Free tool · no signup · no email</p>
+<h1>Is ChatGPT blocked from your Shopify store?</h1>
+<p class="lead">Paste your store URL. We fetch your live robots.txt and test the three crawlers that build AI search indexes — OAI-SearchBot, PerplexityBot, Claude-SearchBot — on your homepage plus product and collection paths — the ones your homepage links to when we can find them, standard store paths otherwise. Each verdict shows the rule that decided it, or says no rule matched.</p>
+<div class="card">
+<form id="f"><input id="u" type="text" placeholder="yourstore.com" autocomplete="off" required>
+<button id="b">Check my store</button></form>
+<p class="small">Training bots like GPTBot are reported separately and never counted against you. If we cannot read your robots.txt, we say so — a failed fetch is not a block.</p>
+<div id="out" aria-live="polite"></div>
+</div>
+
+<h2>Why stores block themselves by accident</h2>
+<p>The usual story is a copied "block AI bots" snippet. It was written to keep content out of model training, and it also names the search crawlers, or a broad <code>User-agent: *</code> rule catches them. Blocking GPTBot is a training decision. Blocking OAI-SearchBot removes your products from the index behind ChatGPT search answers. Those are different switches, and this checker keeps them apart.</p>
+
+<h2>How the verdict is decided</h2>
+<table><tr><th>Crawler</th><th>Job</th><th>If blocked</th></tr>
+<tr><td>OAI-SearchBot</td><td>ChatGPT search index</td><td>Pages drop out of ChatGPT search answers</td></tr>
+<tr><td>PerplexityBot</td><td>Perplexity retrieval</td><td>Pages cannot be cited cleanly</td></tr>
+<tr><td>Claude-SearchBot</td><td>Claude web search</td><td>Pages miss Claude search results</td></tr>
+<tr><td>GPTBot, ClaudeBot, CCBot, Google-Extended</td><td>Model training</td><td>Your choice. Reported, never scored</td></tr></table>
+<p>Matching follows RFC 9309: a crawler with its own group ignores the <code>*</code> group, the longest matching path rule wins, and Allow beats Disallow on a tie. No robots.txt means nothing is blocked. A 403, a timeout or an HTML fallback page returns "unverified", never a failing grade — we built that rule after our own scanner once counted 411 unread files as failures.</p>
+<p>One limit, stated plainly: robots.txt is a request, not a lock. A CDN or firewall can still refuse a crawler your file allows. If this page says allowed and you still never appear, check your CDN bot logs next.</p>
+
+<h2>Questions store owners ask</h2>
+<details><summary>Shopify gives me a robots.txt already. Can it be wrong?</summary><p>The default is sane. Problems start when a theme edit or an app adds a robots.txt.liquid template with copied AI-bot rules. That template is exactly what this checker reads, live.</p></details>
+<details><summary>It says blocked. What do I paste?</summary><p>The result includes a robots.txt.liquid snippet naming only the blocked search crawlers. Merge it with your existing groups and delete any older Disallow for the same names — a crawler with its own group ignores everything else.</p></details>
+<details><summary>Should I also allow GPTBot?</summary><p>That is a training decision, not a visibility one. Stores that want citations without training usually allow the three search crawlers and keep GPTBot blocked. We report both so you can see what you actually chose.</p></details>
+<details><summary>Does allowed mean ChatGPT will recommend me?</summary><p>No. Allowed means the door is open. Whether your product data is readable enough to quote is the next check.</p></details>
+
+<h2>Other free tools</h2>
+<nav>
+<a href="/aeo-check?src=crawler-checker">Free AI Visibility Checker</a>
+<a href="/llms-check?src=crawler-checker">Free llms.txt Checker and Validator</a>
+<a href="/schema-check?src=crawler-checker">Free Product Schema Checker</a>
+<a href="/robots-check?src=crawler-checker">Free robots.txt Checker for AI Crawlers</a>
+</nav>
+<p class="small">Method dated 2026-12-11. Crawler names change; if a provider renames one, this page is wrong until we update it.</p>
+</main>
+<script>
+const f=document.getElementById('f'),out=document.getElementById('out'),b=document.getElementById('b');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function rows(list,label){if(!list||!list.length)return'';
+ return '<h3>'+label+'</h3><table><tr><th>Crawler</th><th>Verdict</th><th>Deciding rule</th></tr>'+
+ list.map(x=>{const hits=Object.entries(x.blocked_paths||{});
+  return '<tr><td>'+esc(x.bot)+'</td><td class="'+(x.blocked?'bad':'ok')+'">'+(x.blocked?'Blocked':'Allowed')+'</td><td>'+
+  (hits.length?hits.map(([p,r])=>esc(p)+' ← Disallow: '+esc(r)).join('<br>'):(Object.entries(x.deciding_rules||{}).map(([p,r])=>esc(p)+' ← '+esc(r)).join('<br>')||('group: '+esc(x.group||'-'))))+'</td></tr>'}).join('')+'</table>'}
+f.addEventListener('submit',async e=>{e.preventDefault();b.disabled=true;b.textContent='Checking…';
+ out.innerHTML='<p>Fetching your live robots.txt…</p>';
+ try{const src=new URLSearchParams(location.search).get('src')||'crawler-checker-direct';
+  const r=await fetch('/api/crawler-check?src='+encodeURIComponent(src)+'&url='+encodeURIComponent(document.getElementById('u').value));
+  const d=await r.json();if(!r.ok)throw new Error(d.error||('HTTP '+r.status));
+  const cls=d.verdict==='allowed'?'ok':d.verdict==='unverified'?'warn':'bad';
+  out.innerHTML='<p class="verdict '+cls+'">'+esc(d.summary)+'</p>'
+   +'<p class="small">'+esc(d.origin)+' · robots.txt HTTP '+esc(d.robots.http)+' · state '+esc(d.robots.state)
+   +(d.redirected?' · redirected, rules read from '+esc(d.final_origin):'')
+   +(d.paths_tested?' · paths tested: '+d.paths_tested.map(esc).join('  '):'')+' · '+esc(d.checked_at)+'</p>'
+   +rows(d.search,'AI search crawlers')+rows(d.user_fetchers,'User-requested fetchers')
+   +rows(d.training_reported_only,'Training bots (reported only)')
+   +(d.googlebot?rows([d.googlebot],'Googlebot'):'')
+   +(d.fix_snippet_shopify?'<h3>Fix for robots.txt.liquid</h3><pre>'+esc(d.fix_snippet_shopify)+'</pre>':'')
+   +'<p class="small">'+esc(d.note)+'</p>'
+   +'<p><a href="?src=crawler-checker-share&url='+encodeURIComponent(d.origin)+'">Share this result</a></p>';
+ }catch(err){out.innerHTML='<p class="warn">Check did not run: '+esc(err.message)+'</p>'}
+ b.disabled=false;b.textContent='Check my store'});
+const q=new URLSearchParams(location.search).get('url');
+if(q){document.getElementById('u').value=q;f.requestSubmit()}
+</script></body></html>

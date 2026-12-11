@@ -132,6 +132,16 @@ the gap in numbers, lists landed items with readback evidence, running
 items one per line, blockers with the route change already started, and
 closes with the next action and the readback that will prove it.
 
+## Tools
+
+Separate from the skills above (which stay method text only), `tools/` holds
+small runnable programs, also MIT:
+
+- [AI crawler blocked checker](tools/ai-crawler-checker/) — zero-dependency
+  Node checker for whether OAI-SearchBot, PerplexityBot and Claude-SearchBot
+  are allowed on a store's homepage and its product and collection paths.
+  A fetch failure is reported as unverified, never as blocked.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
