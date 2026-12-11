@@ -22,6 +22,9 @@ with a trigger description; install all ten or pick one.
 | Subtitle, voice and script drifting apart in a narrated video | `narrated-video-subtitle-voice-qa` |
 | Rendering a video before the benchmark and storyboard pass | `video-preproduction-gate` |
 | Saved articles and links that never become a landed change | `shared-item-absorption` |
+| Yesterday's video defects repeating in today's batch | `daily-video-batch-delivery-gate` |
+| Outreach counts nobody can recount from a ledger | `outreach-send-ledger` |
+| A finished image or film judged by parameters, not by looking | `visual-delivery-acceptance-gate` |
 
 ## Install
 
@@ -189,8 +192,43 @@ named group overrides the wildcard, `Disallow: /` with only `Allow: /$` or
 `Allow: /blog/` still counts as site-wide blocking with the exceptions
 listed in the report, redirects and empty files are read as they are,
 403/timeout/5xx are untested, 404 is a confirmed missing file). The hosted version of that free checker is
-at https://gate.wuqiongzhiwai.com/ai-crawler-checker?src=github-agent-skills
+at https://gate.wuqiongzhiwai.com/ai-crawler-checker?src=gh-agent-skills
 (no signup).
+
+## Free store audit checkers in the browser
+
+Two of the checks behind these gates also run as hosted tools. No signup,
+no email:
+
+- [AI crawler checker](https://gate.wuqiongzhiwai.com/ai-crawler-checker?src=gh-agent-skills)
+  — paste a store URL and see whether OAI-SearchBot, PerplexityBot and
+  Claude-SearchBot are allowed on the homepage and on product and
+  collection paths, with the robots.txt rule that decided each verdict.
+  Same code as `tools/ai-crawler-checker/` in this repo.
+- [Price mention checker](https://gate.wuqiongzhiwai.com/price-mention-checker?src=gh-agent-skills)
+  — paste one product or pricing page and every machine-readable price on
+  it comes back sorted into current offers, historical or compare-at
+  mentions, and needs-review, next to the JSON-LD offer prices.
+
+Run either checker before you install anything. If the verdicts match how
+you want your agent to judge a page, the skills above put the same
+discipline inside the agent.
+
+## Related repo
+
+- [waveletbobo/feedtricheck-scanner-mcp](https://github.com/waveletbobo/feedtricheck-scanner-mcp)
+  — a local stdio MCP server that checks whether a Shopify or WooCommerce
+  store is machine-readable, field by field: structured price against the
+  visible price, stock, returns, shipping and reviews, reported as
+  1 / 0 / null per product with no total score. Its `scan_store` tool needs
+  an existing scanner API key; the skills and checkers in this repo need
+  no key.
+
+Links in this section were read back live on 2026-12-11. The install
+path above was run the same day into a clean Claude Code project, in its
+non-interactive form: one skill and then all ten, both installed and
+listed by the CLI.
+
 
 ## License
 
